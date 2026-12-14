@@ -1,0 +1,188 @@
+@font-face {
+  font-family: Manrope;
+  src: url("fonts/Manrope.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --bg: #f6f7fa;
+  --ink: #1c253a;
+  --quiet: #54627a;
+  --line: #d3dae5;
+  --blue: #2049b3;
+  --tint: #e8efff;
+  --bad: #a43523;
+  color: var(--ink);
+  background: var(--bg);
+  font: 16px/1.5 Manrope, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box }
+body { margin: 0 auto; max-width: 1440px; padding: 0 clamp(22px,6vw,90px) }
+body:has(dialog[open]) { overflow: hidden }
+[hidden], .icons { display: none !important }
+h1, h2, h3, figure, p { margin: 0 }
+button, a { color: inherit; touch-action: manipulation; font: inherit }
+a { text-underline-offset: 4px }
+button { min-height: 44px; cursor: pointer; border: 0; border-radius: 8px; padding: 0 14px; background: transparent; font-size: .94rem; font-weight: 650; transition: background-color .13s, border-color .13s }
+button:focus-visible, a:focus-visible { outline: 3px solid #98610e; outline-offset: 3px }
+button:disabled { cursor: default }
+button:not(:disabled):hover { background: #e2e8f4 }
+svg { flex: none; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round }
+header, footer, .brand, .outline, .primary, .date-head, .week-nav, .time-head, .room-caption, .summary, .dialog-top, .buttons, #editing, figcaption, figcaption>span, .event-actions, .event-top, .status, #success, .week-nav button, [data-close], .event-actions button { display: flex; align-items: center }
+header { min-height: 90px; gap: 22px; border-bottom: 1px solid var(--line) }
+.brand { font-size: 30px; font-weight: 800; letter-spacing: -.055em; text-decoration: none; gap: 8px }
+.tag, .availability, .time-head span, footer, #calendar-note, #about, .demo, #cancel-note, .event-meta { color: var(--quiet) }
+.tag, footer { font-size: .89rem }
+.outline { border: 1px solid var(--line); gap: 10px; background: #fff; justify-content: center }
+#mine { margin-left: auto }
+#mine svg { color: var(--blue) }
+#counter { min-width: 23px; border-radius: 20px; font-size: .85rem; background: var(--tint); color: var(--blue); line-height: 23px }
+main { padding: clamp(24px, 3vw, 44px) 0 48px }
+h1 { font-size: clamp(2.4rem, 3.6vw, 3.48rem); line-height: 1.15; letter-spacing: -.058em; font-weight: 715; margin-bottom: 30px }
+h2 { font-size: 1.3rem; line-height: 1.26; letter-spacing: -.034em; font-weight: 760 }
+h3 { font-weight: 730; font-size: 1rem; letter-spacing: -.015em }
+#workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(428px, .87fr); gap: clamp(32px, 4.5vw, 70px); align-items: start }
+#choices { display: flex; gap: 6px; border-bottom: 1px solid var(--line); margin-bottom: 20px }
+#choices button { position: relative; font-weight: 680; padding: 0 18px 10px; font-size: 1.05rem; border-radius: 0; flex: 1; color: var(--quiet) }
+#choices button[aria-pressed=true] { color: var(--blue); font-weight: 750 }
+#choices button[aria-pressed=true]::after { content: ""; height: 3px; background: var(--blue); position: absolute; inset: auto 0 -1px }
+#choices button:hover { color: var(--blue); background: transparent }
+figure { margin: 0; position: relative; background: #e3e1dd; border-radius: 16px; overflow: hidden }
+#scene { display: block; width: 100%; height: auto; aspect-ratio: 1.27; object-fit: cover }
+figcaption { position: absolute; bottom: 17px; left: 18px; background: #fff; border-radius: 8px; gap: 14px; padding: 10px 14px; font-size: .86rem; font-weight: 650 }
+figcaption>span { gap: 6px }
+figcaption>span+span { border-left: 1px solid var(--line); padding-left: 14px }
+figcaption svg { width: 18px; height: 18px }
+.room-caption, .date-head, .time-head, .summary, footer, .dialog-top, .event-top, #editing { justify-content: space-between; gap: 14px }
+.room-caption { margin: 21px 0 10px }
+#room-name { font-size: 1.62rem }
+#rate { font-size: 1.08rem; font-weight: 680; white-space: nowrap }
+#about { font-size: .97rem; line-height: 1.55; max-width: 56ch }
+.panel { background: #fff; padding: clamp(22px,2.4vw,36px); border-radius: 16px; border: 1px solid #e4e8f0 }
+.date-head { margin: -4px 0 13px }
+#month::first-letter { text-transform: uppercase }
+.week-nav { gap: 4px }
+.week-nav button, .dialog-top button { border: 1px solid var(--line); justify-content: center; padding: 0; min-height: 40px; width: 40px }
+.week-nav button:disabled { opacity: .38 }
+#dates, #lengths, #hours { display: grid; gap: 7px }
+#dates { grid-template-columns: repeat(7, minmax(0,1fr)); margin-bottom: 25px }
+#lengths, #hours { grid-template-columns: repeat(4, minmax(0,1fr)); margin-top: 10px }
+.panel [aria-pressed] { border: 1px solid var(--line); padding: 0 4px; background: #fff; line-height: 1.2 }
+.panel [aria-pressed]:not(:disabled):hover { border-color: var(--blue); background: #f2f6ff }
+#dates button { display: grid; place-items: center; padding: 7px 0; min-height: 64px; grid-template-rows: 1fr 1fr; gap: 3px }
+#dates span { font-size: .78rem; color: var(--quiet); font-weight: 540 }
+#dates strong { font-size: 1.1rem; font-weight: 740 }
+.panel [aria-pressed=true], .panel [aria-pressed=true]:not(:disabled):hover { background: var(--tint); border-color: var(--blue); color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue) }
+#dates [aria-pressed=true], #hours [aria-pressed=true] { background: var(--blue); color: white; border-color: var(--blue) }
+#dates [aria-pressed=true] span { color: white }
+.time-head { margin: 26px 0 0 }
+.time-head span { font-size: .82rem }
+#hours :disabled { color: #788296; background: #f0f3f8; text-decoration: line-through; border-color: transparent; font-weight: 460 }
+.availability { font-size: .78rem; margin-top: 10px }
+.summary { border-top: 1px solid var(--line); margin: 23px 0 17px; padding-top: 19px; line-height: 1.3 }
+#when { font-size: .95rem; font-weight: 650 }
+#amount { font-size: 1.55rem; white-space: nowrap; letter-spacing: -.04em }
+.wide { width: 100%; min-height: 52px }
+.primary { justify-content: center; color: #fff; background: var(--blue); font-size: 1rem; font-weight: 670 }
+.primary:not(:disabled):hover { background: #15398f }
+.primary:disabled { background: #e0e5ef; color: #58627a }
+.demo { font-size: .79rem; text-align: center; margin-top: 13px }
+#share { display: flex; align-items: center; justify-content: center; gap: 7px; color: var(--blue); margin: 4px auto 0; font-size: .87rem }
+#share svg { width: 18px; height: 18px }
+#feedback:not(:empty) { font-size: .84rem; color: #274c3f; text-align: center; margin: 2px 0 10px }
+#proposal:not([hidden]) + .demo { margin-top: 3px }
+#link-field { width: 100%; padding: 8px; border: 1px solid var(--line); font: inherit; border-radius: 6px; margin-bottom: 8px }
+#link-field:focus { outline: 2px solid var(--blue) }
+#error:not(:empty), #dialog-error:not(:empty), #editing { border-radius: 8px; background: #fcefe9; color: var(--bad); padding: 13px; font-size: .92rem; margin: 14px 0 }
+#editing { background: #fff3da; color: #6f4606; margin: 0 0 18px; padding: 6px 12px }
+#edit-note { font-weight: 650 }
+#stop { font-size: .84rem; padding: 0 2px; text-decoration: underline; text-underline-offset: 3px }
+footer { align-items: flex-start; padding: 26px 0 44px; border-top: 1px solid var(--line) }
+footer p { max-width: 62ch }
+footer a { color: var(--blue); white-space: nowrap }
+dialog { background: #fff; color: var(--ink); width: min(94vw, 540px); max-width: 100%; max-height: 92dvh; border: 0; padding: clamp(20px,3vw,36px); border-radius: 16px; overscroll-behavior: contain }
+dialog::backdrop { background: #151f385e }
+dialog h2 { font-size: 1.63rem }
+.dialog-top { margin-bottom: 20px }
+#success:not(:empty) { background: #e4f4ed; padding: 14px; margin-bottom: 18px; color: #13533c; gap: 10px; border-radius: 8px; font-weight: 620 }
+#bookings article { padding: 18px 0; border-top: 1px solid var(--line) }
+.event-top { gap: 8px; flex-wrap: wrap }
+.event-top h3 { font-size: 1.15rem }
+.event-meta { margin: 7px 0; font-size: .94rem }
+.event-actions { gap: 14px 18px; flex-wrap: wrap; margin-top: 8px }
+.event-actions button { gap: 5px; font-size: .89rem; padding: 0; color: var(--blue); min-height: 40px }
+.event-actions .remove { margin-left: auto; color: var(--bad) }
+.event-actions button:hover { text-decoration: underline; text-underline-offset: 3px; background: transparent }
+.event-actions svg { width: 18px }
+#calendar-note { font-size: .84rem; margin: 12px 0 20px }
+#cancel-note { margin: 15px 0 26px }
+.buttons { justify-content: flex-end; gap: 12px }
+.danger { background: var(--bad); color: white }
+.danger:not(:disabled):hover { background: #822416 }
+@media (max-width: 1080px) {
+  body { padding-inline: 4vw }
+  #workspace { gap: 3.6vw }
+  #scene { aspect-ratio: .99 }
+  #room-name { font-size: 1.38rem }
+  .panel { padding: 23px }
+}
+@media (max-width: 860px) {
+  body { max-width: 700px; padding-inline: 5vw }
+  header { min-height: 78px; gap: 16px }
+  .brand { font-size: 26px }
+  .brand img { width: 35px; height: 35px }
+  .tag { font-size: .8rem }
+  #workspace { grid-template-columns: minmax(0,1fr); gap: 23px }
+  #scene { aspect-ratio: 1.85 }
+  main { padding: 27px 0 28px }
+  h1 { font-size: 2.37rem; margin-bottom: 24px }
+  .room-caption { margin: 15px 0 8px }
+  footer { flex-wrap: wrap }
+}
+@media (max-width: 540px) {
+  body { padding-inline: 16px }
+  header { min-height: 72px; gap: 7px }
+  .brand { position: relative; font-size: 22px; gap: 5px; margin-bottom: 11px }
+  .brand::after { position: absolute; content: "Демо фотостудии"; font-size: .66rem; letter-spacing: .01em; font-weight: 480; color: var(--quiet); top: 96%; right: 0 }
+  .brand img { width: 28px; height: 28px }
+  .tag { display: none }
+  #mine { font-size: .81rem; padding: 0 10px; gap: 7px; min-height: 42px }
+  #mine svg { width: 17px }
+  #counter { min-width: 19px; line-height: 20px; font-size: .76rem }
+  h1 { font-size: clamp(1.7rem, 7.4vw, 2.35rem); margin-bottom: 18px }
+  main { padding-top: 21px }
+  #choices { margin-bottom: 13px }
+  #choices button { font-size: .96rem; padding: 0 6px 5px; min-height: 40px }
+  figure { border-radius: 12px }
+  figcaption { left: 10px; bottom: 10px; font-size: .77rem; padding: 7px 10px; gap: 10px }
+  figcaption>span+span { padding-left: 9px }
+  figcaption svg { width: 15px; height: 15px }
+  #scene { aspect-ratio: 1.6 }
+  .room-caption { margin: 14px 0 7px }
+  #room-name { font-size: 1.27rem }
+  #rate { font-size: .99rem }
+  #about { font-size: .86rem }
+  .panel { padding: 20px 14px; border-radius: 12px }
+  #month { font-size: 1.15rem }
+  #dates { gap: 4px; margin-bottom: 20px }
+  #dates button { min-height: 59px }
+  #dates strong { font-size: .98rem }
+  #hours, #lengths { gap: 6px }
+  #hours button, #lengths button { font-size: .88rem }
+  .time-head { margin-top: 21px }
+  #amount { font-size: 1.32rem }
+  #when { font-size: .86rem }
+  .event-actions { gap: 3px 14px }
+  .event-actions button { font-size: .83rem }
+}
+@media (max-width: 365px) {
+  #mine svg { display: none }
+  .panel { padding-inline: 10px }
+  #dates { gap: 3px }
+  #dates span { font-size: .72rem }
+  #hours button, #lengths button { font-size: .8rem }
+  .time-head span { font-size: .73rem }
+  #cancel .buttons { flex-wrap: wrap }
+}
+@media (prefers-reduced-motion: reduce) { button { transition: none } }
