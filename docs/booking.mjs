@@ -381,6 +381,14 @@ el("mine").onclick = async () => {
   disableActions(true);
   try {
     await synchronize();
+    // Another tab may have taken this slot. Don't substitute the first free hour on refresh.
+    if (choice.start !== null) {
+      const issue = reason(choice, rooms, rows, now(), editing?.id);
+      if (issue) {
+        chooseStart = true;
+        el("error").textContent = messages[issue];
+      }
+    }
     records();
   } catch {
     el("error").textContent = "Не удалось обновить список. Повторите попытку.";

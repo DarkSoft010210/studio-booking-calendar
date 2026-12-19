@@ -96,9 +96,40 @@ def verify(browser, base, db):
     assert "недоступно" in desktop.inner_text("#error")
     assert desktop.inner_text("#error").count("Выберите другое время.") == 1
     assert desktop.locator("#hours [aria-pressed=true]").count() == 0
+    desktop.click('#dates [data-value="2027-01-01"]')
     desktop.click('#hours [data-value="14"]')
     assert desktop.is_enabled("#confirm")
-    assert "14:00" in desktop.inner_text("#when")
+    assert "1 января, 14:00–16:00" in desktop.inner_text("#when")
+
+    # A move in the other tab takes the time the desktop user just chose.
+    phone.click("#bookings .move")
+    assert phone.is_disabled("#confirm")
+    phone.click('#hours [data-value="14"]')
+    phone.click("#confirm")
+    phone.wait_for_selector("#records[open]")
+    assert "№1 перенесена" in phone.inner_text("#success")
+    desktop.click("#mine")
+    desktop.wait_for_selector("#records[open]")
+    assert "14:00–16:00" in desktop.inner_text("#bookings")
+    back = desktop.get_by_role("button", name="Вернуться к расписанию")
+    back.click()
+    assert desktop.is_disabled('#hours [data-value="14"]')
+    assert desktop.is_enabled('#hours [data-value="10"]')
+    assert desktop.is_disabled("#confirm"), desktop.inner_text("#when")
+    assert "Этот интервал уже занят" in desktop.inner_text("#error")
+    assert desktop.is_hidden("#proposal")
+    assert desktop.locator("#hours [aria-pressed=true]").count() == 0
+    desktop.click('#hours [data-value="10"]')
+    assert desktop.is_enabled("#confirm")
+    assert desktop.inner_text("#error") == ""
+    assert desktop.is_visible("#proposal")
+
+    # A refresh must keep a selection that is still available.
+    desktop.click("#mine")
+    back.click()
+    assert "1 января, 10:00–12:00" in desktop.inner_text("#when")
+    assert desktop.is_enabled("#confirm")
+
     desktop.goto(base + "?room=sun&day=2026-01-01&start=10&hours=2")
     desktop.wait_for_selector("#workspace:not([hidden])")
     assert desktop.is_disabled("#confirm")
@@ -118,7 +149,7 @@ def main():
             browser = pw.chromium.launch(executable_path=os.getenv("BROWSER_EXECUTABLE"))
             verify(browser, base, db)
             browser.close()
-    print("Passed: shared Moscow time, lost response, single booking, overlap and expired link")
+    print("Passed: shared Moscow time, lost response, single booking, overlap, move in another tab and expired link")
 
 
 if __name__ == "__main__":
